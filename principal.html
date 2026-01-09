@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmação de Presença</title>
+
+    <!-- ✅ ESSENCIAL PARA MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="caixa-branca">
+
+        <h1>Confirmação de presença</h1>
+
+        <form id="rsvpForm">
+
+            <p>Selecione seu nome:</p>
+            <select id="nome" required class="select-rounded"></select>
+
+            <p>Você poderá comparecer?</p>
+            <select id="presenca" required class="select-rounded">
+                <option value="">-- Selecione --</option>
+                <option value="Confirmo, irei comparecer">✅ Sim, estarei presente</option>
+                <option value="Não irei comparecer">❌ Não poderei comparecer</option>
+            </select>
+
+            <div class="caixa-acompanhante" onclick="validarPresencaAntes()">
+                ➕ Adicionar acompanhante
+            </div>
+
+            <div class="acompanhantes-form"></div>
+
+            <button type="submit">💌 Finalizar confirmação</button>
+
+            <div class="loading-wrapper" id="loadingWrapper">
+  <div class="loading-text">Enviando confirmação…</div>
+  <div class="loading-track">
+    <div class="loading-bar"></div>
+  </div>
+</div>
+
+            <div class="rsvp-deadline">
+                <span class="deadline-title">⏳ Confirme sua presença até:</span>
+                <span class="deadline-date" id="deadlineDate"></span>
+                <span class="deadline-timer" id="deadlineTimer"></span>
+            </div>
+            <button type="button" class="btn-reset" onclick="resetarConfirmacoes()"> 
+    🔄 Reabrir confirmações
+</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

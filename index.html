@@ -1,49 +1,57 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <title>Confirmação de Presença</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Informações do Casamento</title>
+
+  <!-- ESSENCIAL MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style_informacoes.css">
 </head>
 <body>
 
-<div class="container">
+  <!-- OVERLAY SAVE THE DATE -->
+  <div id="overlay" class="overlay" onclick="closeOverlay()">
+    <div class="save-card">
+      <img src="./img/save the date - casamento.png" alt="Save the Date">
+      <span class="hint">Toque para continuar</span>
+    </div>
+  </div>
+
+  <!-- CONTAINER PADRÃO (IGUAL RSVP) -->
+  <div class="container">
     <div class="caixa-branca">
 
-        <h1>Confirmação de presença</h1>
+      <h1>Informações</h1>
 
-        <form id="rsvpForm">
+      <button class="info-item" onclick="openModal('local')">
+        📍 Local do casamento
+      </button>
 
-            <p>Selecione seu nome:</p>
-            <select id="nome" required class="select-rounded"></select>
+      <div class="divisor"></div>
 
-            <p>Você poderá comparecer?</p>
-            <select id="presenca" required class="select-rounded">
-                <option value="">-- Selecione --</option>
-                <option value="Confirmo, irei comparecer">✅ Sim, estarei presente</option>
-                <option value="Não irei comparecer">❌ Não poderei comparecer</option>
-            </select>
+      <button class="info-item" onclick="openModal('hospedagem')">
+        🏨 Sobre a hospedagem
+      </button>
 
-            <div class="caixa-acompanhante" onclick="validarPresencaAntes()">
-                ➕ Adicionar acompanhante
-            </div>
+      <div class="divisor"></div>
 
-            <div class="acompanhantes-form"></div>
+      <button class="info-item" onclick="openModal('confirmacao')">
+        💌 Confirmar presença
+      </button>
 
-            <button type="submit">💌 Finalizar confirmação</button>
-
-            <div class="rsvp-deadline">
-                <span class="deadline-title">⏳ Confirme sua presença até:</span>
-                <span class="deadline-date" id="deadlineDate"></span>
-                <span class="deadline-timer" id="deadlineTimer"></span>
-            </div>
-            <!--🔄 Reabrir confirmações
-                <button type="button" class="btn-reset" onclick="resetarConfirmacoes()"></button> -->
-
-        </form>
     </div>
-</div>
+  </div>
 
-<script src="script.js"></script>
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script_informacoes.js"></script>
 </body>
 </html>

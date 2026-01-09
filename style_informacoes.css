@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+}
+
+/* FUNDO */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+
+  background-image: url(./img/plano_de_fundo.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: scroll;
+}
+
+/* CONTAINER (IGUAL AO RSVP) */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CAIXA BRANCA (MESMO TAMANHO) */
+.caixa-branca {
+  width: 100%;
+  max-width: 480px;
+
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 12px;
+
+  padding: 20px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* BOTÕES */
+.info-item {
+  background: none;
+  border: none;
+  width: 100%;
+
+  font-size: 22px;
+  font-weight: bold;
+  padding: 15px 0;
+
+  cursor: pointer;
+}
+
+.info-item:hover {
+  opacity: 0.7;
+}
+
+.divisor {
+  height: 1px;
+  background: #bbb;
+  margin: 10px 0;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  z-index: 50;
+  cursor: pointer;
+}
+
+/* SAVE THE DATE CARD */
+.save-card {
+  width: 100%;
+  max-width: 480px;
+
+  background: rgba(255,255,255,0.95);
+  padding: 18px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.save-card img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.hint {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+
+  justify-content: center;
+  align-items: center;
+  z-index: 60;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+
+  padding: 25px;
+  border-radius: 14px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+ 
+/* ===== ANIMAÇÕES SAVE THE DATE ===== */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.96);
+  }
+}
+
+/* APLICAÇÃO */
+.overlay {
+  animation: overlayFadeIn 0.8s ease forwards;
+}
+
+.save-card {
+  animation: cardEnter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.overlay.hide {
+  animation: overlayFadeOut 0.8s ease forwards;
+}
+
+.overlay.hide .save-card {
+  animation: cardExit 0.8s ease forwards;
+}
